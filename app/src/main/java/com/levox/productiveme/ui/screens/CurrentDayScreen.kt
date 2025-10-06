@@ -1,6 +1,5 @@
 package com.levox.productiveme.ui.screens
 
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,7 +31,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,13 +61,13 @@ fun CurrentDayScreen(
     var textValue by remember { mutableStateOf("") }
 
     val tasks by viewModel.tasks.collectAsStateWithLifecycle(initialValue = emptyList())
-    val simpleDateFormat = SimpleDateFormat("MMMM dd yyyy", Locale.getDefault())
+    val simpleDateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
     val currentDate = remember { simpleDateFormat.format(Calendar.getInstance().time) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(currentDate) }
+                title = { Text("Today is $currentDate") }
             )
         },
         floatingActionButton = {
